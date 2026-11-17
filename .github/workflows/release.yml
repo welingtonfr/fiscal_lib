@@ -1,0 +1,80 @@
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag == versão do pubspec
+        run: |
+          tag="${GITHUB_REF_NAME#v}"
+          ver="$(sed -n 's/^version: *//p' wrappers/dart/pubspec.yaml | tr -d '[:space:]')"
+          [ "$tag" = "$ver" ] || { echo "tag $tag != pubspec $ver"; exit 1; }
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: engine/go.mod
+
+      - run: sudo apt-get update && sudo apt-get install -y gcc-mingw-w64-x86-64
+
+      - name: Testes
+        run: cd engine && go test ./...
+
+      - name: Build .so e .dll
+        run: scripts/build-engine.sh
+
+      # Dart: pacote montado com os binários vai para o repo privado de distribuição
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/fiscal-lib-dart
+          token: ${{ secrets.DIST_REPO_TOKEN }}
+          path: dist-dart
+
+      - name: Publicar pacote Dart
+        run: |
+          find dist-dart -mindepth 1 -maxdepth 1 -not -name .git -exec rm -rf {} +
+          cp -r wrappers/dart/. dist-dart/
+          cp dist/linux-x64/libfiscal.so dist-dart/linux/
+          cp dist/windows-x64/fiscal.dll dist-dart/windows/
+          cd dist-dart
+          printf '.dart_tool/\npubspec.lock\n' > .gitignore
+          git config user.name "release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git add -A -f
+          git commit -m "release ${GITHUB_REF_NAME}"
+          git tag "${GITHUB_REF_NAME}"
+          git push origin HEAD "${GITHUB_REF_NAME}"
+
+      # Java: projeto Gradle com as nativas (convenção JNA) vai para o repo privado de distribuição
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ github.repository_owner }}/fiscal-lib-java
+          token: ${{ secrets.DIST_REPO_TOKEN }}
+          path: dist-java
+
+      - name: Publicar pacote Java
+        run: |
+          find dist-java -mindepth 1 -maxdepth 1 -not -name .git -exec rm -rf {} +
+          cp -r wrappers/java/. dist-java/
+          mkdir -p dist-java/src/main/resources/linux-x86-64 dist-java/src/main/resources/win32-x86-64
+          cp dist/linux-x64/libfiscal.so dist-java/src/main/resources/linux-x86-64/
+          cp dist/windows-x64/fiscal.dll dist-java/src/main/resources/win32-x86-64/
+          cd dist-java
+          sed -i "s/^version = .*/version = '${GITHUB_REF_NAME#v}'/" build.gradle
+          printf '.gradle/\nbuild/\n' > .gitignore
+          git config user.name "release-bot"
+          git config user.email "release-bot@users.noreply.github.com"
+          git add -A -f
+          git commit -m "release ${GITHUB_REF_NAME}"
+          git tag "${GITHUB_REF_NAME}"
+          git tag "${GITHUB_REF_NAME#v}"
+          git push origin HEAD "${GITHUB_REF_NAME}" "${GITHUB_REF_NAME#v}"

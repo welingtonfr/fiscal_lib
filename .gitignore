@@ -1,0 +1,14 @@
+# ACBrLib não é redistribuída: cada app fornece seus binários (ver scripts/update-acbr.sh)
+acbr/linux-x64/
+acbr/windows-x64/
+acbr/dep/
+
+dist/
+.dart_tool/
+sefaz_docs/
+wrappers/dart/linux/*.so
+wrappers/dart/windows/*.dll
+wrappers/java/src/main/resources/linux-x86-64/
+wrappers/java/src/main/resources/win32-x86-64/
+wrappers/java/build/
+wrappers/java/.gradle/
