@@ -1,8 +1,8 @@
 package simples
 
 import (
-	"fiscallibs/engine/pkg/internal/arred"
-	"fiscallibs/engine/pkg/models"
+	"github.com/welingtonfr/fiscal_lib/engine/pkg/internal/arred"
+	"github.com/welingtonfr/fiscal_lib/engine/pkg/models"
 )
 
 // ── interface ─────────────────────────────────────────────────────────────────

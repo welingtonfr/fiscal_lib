@@ -192,20 +192,20 @@ O wrapper Go usa o motor direto, sem biblioteca compartilhada. Os módulos ainda
 
 ```
 require (
-    fiscallibs/engine v0.0.0
-    fiscallibs/wrappers/go v0.0.0
+    github.com/welingtonfr/fiscal_lib/engine v0.0.0
+    github.com/welingtonfr/fiscal_lib/wrappers/go v0.0.0
 )
 
 replace (
-    fiscallibs/engine => ../fiscal_lib/engine
-    fiscallibs/wrappers/go => ../fiscal_lib/wrappers/go
+    github.com/welingtonfr/fiscal_lib/engine => ../fiscal_lib/engine
+    github.com/welingtonfr/fiscal_lib/wrappers/go => ../fiscal_lib/wrappers/go
 )
 ```
 
 ```go
 import (
-    "fiscallibs/engine/pkg/models"
-    "fiscallibs/wrappers/go/fiscal"
+    "github.com/welingtonfr/fiscal_lib/engine/pkg/models"
+    "github.com/welingtonfr/fiscal_lib/wrappers/go/fiscal"
 )
 
 res := fiscal.CalcularItem(models.ItemCalculo{

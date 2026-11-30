@@ -1,14 +1,14 @@
 package calculator
 
 import (
-	difalcalc  "fiscallibs/engine/pkg/difal"
-	ipipkg     "fiscallibs/engine/pkg/ipi"
-	icmspkg    "fiscallibs/engine/pkg/icms"
-	"fiscallibs/engine/pkg/models"
-	piscofins  "fiscallibs/engine/pkg/pis_cofins"
-	reformapkg "fiscallibs/engine/pkg/reforma"
-	simplespkg "fiscallibs/engine/pkg/simples"
-	stpkg      "fiscallibs/engine/pkg/st"
+	difalcalc  "github.com/welingtonfr/fiscal_lib/engine/pkg/difal"
+	ipipkg     "github.com/welingtonfr/fiscal_lib/engine/pkg/ipi"
+	icmspkg    "github.com/welingtonfr/fiscal_lib/engine/pkg/icms"
+	"github.com/welingtonfr/fiscal_lib/engine/pkg/models"
+	piscofins  "github.com/welingtonfr/fiscal_lib/engine/pkg/pis_cofins"
+	reformapkg "github.com/welingtonfr/fiscal_lib/engine/pkg/reforma"
+	simplespkg "github.com/welingtonfr/fiscal_lib/engine/pkg/simples"
+	stpkg      "github.com/welingtonfr/fiscal_lib/engine/pkg/st"
 )
 
 // ── interface ─────────────────────────────────────────────────────────────────

@@ -3,15 +3,15 @@
 package fiscal
 
 import (
-	"fiscallibs/engine/pkg/calculator"
-	difalcalc  "fiscallibs/engine/pkg/difal"
-	icmspkg    "fiscallibs/engine/pkg/icms"
-	ipipkg     "fiscallibs/engine/pkg/ipi"
-	"fiscallibs/engine/pkg/models"
-	piscofins  "fiscallibs/engine/pkg/pis_cofins"
-	reformapkg "fiscallibs/engine/pkg/reforma"
-	simplespkg "fiscallibs/engine/pkg/simples"
-	stpkg      "fiscallibs/engine/pkg/st"
+	"github.com/welingtonfr/fiscal_lib/engine/pkg/calculator"
+	difalcalc  "github.com/welingtonfr/fiscal_lib/engine/pkg/difal"
+	icmspkg    "github.com/welingtonfr/fiscal_lib/engine/pkg/icms"
+	ipipkg     "github.com/welingtonfr/fiscal_lib/engine/pkg/ipi"
+	"github.com/welingtonfr/fiscal_lib/engine/pkg/models"
+	piscofins  "github.com/welingtonfr/fiscal_lib/engine/pkg/pis_cofins"
+	reformapkg "github.com/welingtonfr/fiscal_lib/engine/pkg/reforma"
+	simplespkg "github.com/welingtonfr/fiscal_lib/engine/pkg/simples"
+	stpkg      "github.com/welingtonfr/fiscal_lib/engine/pkg/st"
 )
 
 var calc = calculator.New(
